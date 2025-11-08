@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- JOIN SCREEN -->
+    <section id="joinScreen" class="panel active">
+      <div class="brand">
+        <div class="logo">Z</div>
+        <div>
+          <h1>Chatbot</h1>
+          <p class="muted">A CHATBOT with multi-tab sync & persistence</p>
+        </div>
+      </div>
+
+      <div class="join-area">
+        <label class="label">Your name</label>
+        <input id="nameInput" class="input" placeholder="e.g. Zara" maxlength="24" />
+
+        <label class="label">Create room</label>
+        <div class="row">
+          <input id="newRoomInput" class="input" placeholder="e.g. study-group" maxlength="24" />
+          <button id="createRoomBtn" class="btn primary">Create</button>
+        </div>
+
+        <label class="label">Or pick a room</label>
+        <div class="row">
+          <select id="roomSelect" class="input select"></select>
+          <button id="joinBtn" class="btn ghost">Join</button>
+        </div>
+
+        <p class="small muted note">Open another tab to simulate another user (multi-tab sync via BroadcastChannel/localStorage).</p>
+      </div>
+    </section>
+
+    <!-- CHAT SCREEN -->
+    <section id="chatScreen" class="panel hidden">
+      <div class="chat-top">
+        <div class="room-meta">
+          <div id="activeRoomBadge" class="room-badge">#</div>
+          <div>
+            <div id="activeRoomName" class="room-title">Not in a room</div>
+            <div id="activeUserName" class="muted small">—</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="leaveBtn" class="btn ghost">Leave</button>
+        </div>
+      </div>
+
+      <main id="messages" class="messages" role="log" aria-live="polite"></main>
+
+      <form id="composer" class="composer" aria-label="Message composer">
+        <input id="messageInput" class="input" placeholder="Type a message..." autocomplete="off" />
+        <button type="submit" class="btn primary">Send</button>
+      </form>
+    </section>
+
+    <footer class="footer muted small">
+      Built with html, css & js
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
